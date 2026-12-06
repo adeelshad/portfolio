@@ -118,12 +118,21 @@ export default function Navbar() {
           aria-label="Adeel Shad Home"
           onClick={(e) => handleNavClick(e, profile.navLinks[0])}
         >
-          <span className="navbar__mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40" className="navbar__mark-web">
-              <path d="M20 2L35 10V30L20 38L5 30V10L20 2Z" />
-              <path d="M20 2V38M5 10L35 30M35 10L5 30" />
-            </svg>
-            <span className="navbar__initials">{profile.initials}</span>
+          <span className="navbar__avatar">
+            <picture>
+              {/* CHANGED: face-crop avatar instead of profile.photo.webp */}
+              <source srcSet="/images/adeel-avatar-zoom.webp" type="image/webp" />
+              <img
+                /* CHANGED: face-crop avatar instead of profile.photo.jpg */
+                src="/images/adeel-avatar-zoom.jpg"
+                alt="Adeel Shad"
+                width="40"
+                height="40"
+                className="navbar__avatar-img"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </span>
           <span className="navbar__brand-text">
             <span className="navbar__brand-name">ADEEL SHAD</span>
