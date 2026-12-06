@@ -1,0 +1,97 @@
+.about {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 6vw, 3.8rem);
+}
+
+.section-lead {
+  margin: 0.65rem 0 0;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+}
+
+.about__bio {
+  max-width: 780px;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.about__bio-halftone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  background-image: radial-gradient(rgba(61, 214, 255, 0.2) 1.2px, transparent 1.2px);
+  background-size: 9px 9px;
+  mask-image: radial-gradient(circle at top right, black 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at top right, black 10%, transparent 72%);
+  pointer-events: none;
+}
+
+.about__bio-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.about__issue-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--red-glow);
+  font-weight: 700;
+}
+
+.about__langs {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(61, 214, 255, 0.3);
+  background: rgba(30, 91, 255, 0.12);
+  border-radius: 999px;
+}
+
+.about__text {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.78;
+  color: var(--text);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .about__bio {
+    padding: 1.15rem 0.95rem;
+  }
+
+  .about__text {
+    font-size: 0.9rem;
+    line-height: 1.68;
+    letter-spacing: -0.01em;
+    word-spacing: -0.03em;
+  }
+}

@@ -1,0 +1,289 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 18px);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle halftone comic texture layer across background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  background-image: radial-gradient(
+    rgba(154, 163, 199, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--red);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  transition: top var(--t-fast) ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: clamp(2.85rem, 4.5vw, 3rem);
+  }
+}
+
+/* Shared Display Headings with Comic Red Offset Shadow */
+.comic-heading {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 3px 3px 0 var(--red);
+  margin: 0;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.65rem;
+}
+
+.section-kicker::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--grad-accent);
+  display: inline-block;
+}
+
+/* Spider-Sense Hover Tingle */
+.spider-sense {
+  position: relative;
+  transition:
+    transform var(--t-fast) var(--ease-thwip),
+    box-shadow var(--t-fast) var(--ease-thwip),
+    border-color var(--t-fast) ease;
+}
+
+.spider-sense::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid transparent;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.spider-sense:hover,
+.spider-sense:focus-visible {
+  transform: translate(-2px, -2px);
+}
+
+.spider-sense:hover::after,
+.spider-sense:focus-visible::after {
+  animation: spiderTingle 420ms ease-out forwards;
+}
+
+@keyframes spiderTingle {
+  0% {
+    opacity: 0.95;
+    border-color: var(--red-glow);
+    transform: scale(0.99);
+  }
+  30% {
+    transform: translate(-2px, 1px) scale(1.01);
+    border-color: var(--cyan);
+  }
+  65% {
+    transform: translate(2px, -1px) scale(1.02);
+    border-color: var(--red-glow);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+    border-color: transparent;
+  }
+}
+
+/* Comic Panel Utility */
+.comic-panel {
+  background: var(--bg-panel);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 5px 5px 0 rgba(225, 29, 46, 0.85);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  transition:
+    transform var(--t-fast) var(--ease-thwip),
+    box-shadow var(--t-fast) var(--ease-thwip),
+    background var(--t-fast) ease,
+    border-color var(--t-fast) ease;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #ffffff;
+  border-color: #ffffff26;
+  box-shadow: 4px 4px 0 var(--blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--red-glow);
+  box-shadow: 6px 6px 0 var(--cyan), var(--shadow-glow-red);
+}
+
+.btn-secondary {
+  background: rgba(13, 16, 32, 0.9);
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 6px 6px 0 var(--blue), var(--shadow-glow-blue);
+}
+
+/* Placeholder preview sections for Phase 1 scroll navigation */
+.phase-placeholder-section {
+  padding-block: 4.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.phase-placeholder-box {
+  padding: 2rem;
+  background: var(--bg-panel);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.phase-placeholder-box p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .spider-sense:hover,
+  .spider-sense:focus-visible {
+    transform: none;
+  }
+
+  .spider-sense:hover::after,
+  .spider-sense:focus-visible::after {
+    animation: none;
+    opacity: 0;
+  }
+}

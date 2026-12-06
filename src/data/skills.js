@@ -1,0 +1,88 @@
+export const skillGroups = [
+  {
+    id: 'languages',
+    title: 'Languages',
+    subtitle: 'Languages I write code in',
+    accent: 'red',
+    items: [
+      { name: 'JavaScript (ES6+)', level: 'Core' },
+      { name: 'HTML5', level: 'Core' },
+      { name: 'CSS3', level: 'Core' },
+      { name: 'Java', level: 'Solid' },
+      { name: 'Python', level: 'Solid' },
+      { name: 'SQL', level: 'Solid' },
+    ],
+  },
+  {
+    id: 'frameworks',
+    title: 'Frameworks & Libraries',
+    subtitle: 'Libraries I build web apps with',
+    accent: 'blue',
+    items: [
+      { name: 'React', level: 'Core' },
+      { name: 'React Router', level: 'Core' },
+      { name: 'Vite', level: 'Core' },
+      { name: 'Three.js', level: 'Applied' },
+    ],
+  },
+  {
+    id: 'web-skills',
+    title: 'Web Skills',
+    subtitle: 'How I structure and style pages',
+    accent: 'cyan',
+    items: [
+      { name: 'Responsive Design', level: 'Core' },
+      { name: 'Flexbox & Grid', level: 'Core' },
+      { name: 'REST API Handling', level: 'Core' },
+      { name: 'Component-Based Architecture', level: 'Core' },
+    ],
+  },
+  {
+    id: 'android',
+    title: 'Android',
+    subtitle: 'Tools I use for Android apps',
+    accent: 'red',
+    items: [
+      { name: 'Kotlin', level: 'Core' },
+      { name: 'Jetpack Compose', level: 'Applied' },
+      { name: 'XML Layout Design', level: 'Core' },
+      { name: 'CameraX', level: 'Applied' },
+      { name: 'Retrofit', level: 'Applied' },
+      { name: 'Gson', level: 'Applied' },
+      { name: 'Picasso', level: 'Applied' },
+      { name: 'RecyclerView', level: 'Core' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    subtitle: 'Design, version control, and editors',
+    accent: 'blue',
+    items: [
+      { name: 'Git/GitHub', level: 'Core' },
+      { name: 'VS Code', level: 'Core' },
+      { name: 'npm', level: 'Core' },
+      { name: 'Figma', level: 'UI/UX' },
+      { name: 'Bug Fixing & Optimization', level: 'Core' },
+    ],
+  },
+  {
+    id: 'familiar',
+    title: 'Also familiar with',
+    subtitle: 'Other tech I have worked with',
+    accent: 'cyan',
+    items: [
+      { name: 'Kotlin and Android development', level: 'Mobile' },
+      { name: 'Python', level: 'ML / Scripts' },
+    ],
+  },
+  {
+    id: 'extras',
+    title: 'Extras',
+    subtitle: 'Bonus skill outside of code',
+    accent: 'red',
+    items: [
+      { name: 'Video Editing', level: 'Bonus', bonus: true },
+    ],
+  },
+];

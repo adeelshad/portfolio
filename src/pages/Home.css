@@ -1,0 +1,36 @@
+.home-projects {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-projects__cta {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.home-projects__more {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.home-projects__btn-icon {
+  width: 18px;
+  height: 18px;
+}

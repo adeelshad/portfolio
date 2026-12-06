@@ -1,0 +1,55 @@
+.section-divider {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-divider__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(225, 29, 46, 0.45) 24%,
+    rgba(61, 214, 255, 0.45) 76%,
+    transparent 100%
+  );
+}
+
+.section-divider__webs {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.section-divider__svg {
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 75px;
+}
+
+.section-divider__svg--left {
+  left: 0;
+}
+
+.section-divider__svg--right {
+  right: 0;
+}
+
+.section-divider__node {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--bg);
+  border: 1.5px solid var(--red);
+  box-shadow: 0 0 10px rgba(225, 29, 46, 0.55);
+}

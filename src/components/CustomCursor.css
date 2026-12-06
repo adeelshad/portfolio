@@ -1,0 +1,72 @@
+.custom-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor__dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-glow);
+  box-shadow: 0 0 10px var(--red-glow);
+  will-change: transform;
+}
+
+.custom-cursor__ring {
+  position: fixed;
+  top: -19px;
+  left: -19px;
+  width: 38px;
+  height: 38px;
+  will-change: transform;
+  transition:
+    width 180ms var(--ease-thwip),
+    height 180ms var(--ease-thwip),
+    top 180ms var(--ease-thwip),
+    left 180ms var(--ease-thwip);
+}
+
+.custom-cursor__web {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(61, 214, 255, 0.55);
+  stroke-width: 1.4;
+  transition: stroke 160ms ease, transform 220ms var(--ease-thwip);
+}
+
+.custom-cursor.is-interactive .custom-cursor__ring {
+  top: -26px;
+  left: -26px;
+  width: 52px;
+  height: 52px;
+}
+
+.custom-cursor.is-interactive .custom-cursor__web {
+  stroke: var(--red-glow);
+  transform: rotate(22deg);
+}
+
+.custom-cursor.is-pressed .custom-cursor__ring {
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
+}
