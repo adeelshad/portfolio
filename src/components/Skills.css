@@ -88,38 +88,50 @@
 .skills__chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.7rem;
-  background: rgba(7, 8, 13, 0.82);
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  max-width: 100%;
+  background: rgba(7, 8, 13, 0.86);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text);
   transition:
     border-color var(--t-fast) ease,
     transform var(--t-fast) var(--ease-thwip),
-    background var(--t-fast) ease;
+    background var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
 }
 
-.skills__chip:hover {
-  border-color: var(--red-glow);
-  background: rgba(225, 29, 46, 0.14);
+.skills__chip:hover,
+.skills__chip:focus-visible {
+  border-color: var(--skill-color, var(--red-glow));
+  background: rgba(13, 16, 32, 0.96);
   transform: translateY(-2px);
+  box-shadow: 0 4px 14px -4px var(--skill-color, var(--red-glow));
 }
 
-.skills__chip-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--red-glow);
+.skills__chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--skill-color, var(--text));
+  transition: filter var(--t-fast) ease;
 }
 
-.skills__chip-plus {
-  width: 13px;
-  height: 13px;
-  color: var(--cyan);
-  flex-shrink: 0;
+.skills__chip:hover .skills__chip-icon,
+.skills__chip:focus-visible .skills__chip-icon {
+  filter: drop-shadow(0 0 7px var(--skill-color, var(--red-glow)));
+}
+
+.skills__chip-dual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 18px;
 }
 
 .skills__chip--bonus {
@@ -127,12 +139,20 @@
   background: rgba(30, 91, 255, 0.12);
 }
 
-.skills__card--blue .skills__chip-dot {
-  background: var(--blue);
-}
-
-.skills__card--cyan .skills__chip-dot {
-  background: var(--cyan);
+.skills__chip-bonus-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(61, 214, 255, 0.18);
+  border: 1px solid rgba(61, 214, 255, 0.45);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .skills__chip-name {
@@ -145,12 +165,13 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  padding-left: 0.35rem;
+  padding-left: 0.4rem;
   border-left: 1px solid var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills__chip:hover {
+  .skills__chip:hover,
+  .skills__chip:focus-visible {
     transform: none;
   }
 }

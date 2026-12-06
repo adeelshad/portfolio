@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { DEFAULT_SKILL_ICON, skillIcons } from '../data/skillIcons';
 import { skillGroups } from '../data/skills';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import './Skills.css';
@@ -55,33 +56,45 @@ export default function Skills() {
               </header>
 
               <ul className="skills__chips">
-                {group.items.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className={`skills__chip ${skill.bonus ? 'skills__chip--bonus' : ''}`}
-                  >
-                    {skill.bonus ? (
-                      <svg
-                        viewBox="0 0 16 16"
-                        className="skills__chip-plus"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M8 3v10M3 8h10"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    ) : (
-                      <span className="skills__chip-dot" aria-hidden="true" />
-                    )}
-                    <span className="skills__chip-name">{skill.name}</span>
-                    {skill.level && (
-                      <span className="skills__chip-level">{skill.level}</span>
-                    )}
-                  </li>
-                ))}
+                {group.items.map((skill) => {
+                  const iconEntry = skillIcons[skill.name] || DEFAULT_SKILL_ICON;
+                  const IconComponent = iconEntry.icon;
+
+                  return (
+                    <li
+                      key={skill.name}
+                      tabIndex={0}
+                      style={{ '--skill-color': iconEntry.color }}
+                      className={`skills__chip spider-sense ${
+                        skill.bonus ? 'skills__chip--bonus' : ''
+                      }`}
+                    >
+                      <span className="skills__chip-icon" aria-hidden="true">
+                        {iconEntry.dualIcons ? (
+                          <span className="skills__chip-dual">
+                            {iconEntry.dualIcons.map((sub, i) => {
+                              const SubIcon = sub.icon;
+                              return (
+                                <SubIcon key={i} style={{ color: sub.color }} />
+                              );
+                            })}
+                          </span>
+                        ) : (
+                          <IconComponent />
+                        )}
+                      </span>
+                      <span className="skills__chip-name">{skill.name}</span>
+                      {skill.bonus && (
+                        <span className="skills__chip-bonus-badge" aria-label="Bonus skill">
+                          +
+                        </span>
+                      )}
+                      {skill.level && (
+                        <span className="skills__chip-level">{skill.level}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </motion.article>
           ))}
